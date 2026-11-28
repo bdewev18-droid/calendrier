@@ -1,0 +1,153 @@
+{
+  "recipientName": "Emeline",
+  "year": 2026,
+  "subtitle": "24 instants précieux choisis pour toi, à découvrir chaque matin dès 5h",
+  "unlockHour": 5,
+  "timezone": "Europe/Paris",
+  "days": [
+    {
+      "day": 1,
+      "title": "Premier matin de décembre",
+      "message": "Bienvenue dans ton calendrier de l'Avent 2026, ma chère Emeline. Chaque matin dès 5h, une nouvelle attention t'attend ici jusqu'à Noël.",
+      "media": []
+    },
+    {
+      "day": 2,
+      "title": "Douceur d'hiver",
+      "message": "Une pensée toute particulière pour illuminer ta journée dès le réveil.",
+      "media": []
+    },
+    {
+      "day": 3,
+      "title": "Souvenir précieux",
+      "message": "Certains moments méritent d'être chéris toute une vie.",
+      "media": []
+    },
+    {
+      "day": 4,
+      "title": "Lumières d'or",
+      "message": "Que cette journée soit aussi douce et lumineuse que ton sourire.",
+      "media": []
+    },
+    {
+      "day": 5,
+      "title": "Instant complice",
+      "message": "Un petit mot rien que pour toi en ce cinquième jour de décembre.",
+      "media": []
+    },
+    {
+      "day": 6,
+      "title": "Chaleur au cœur",
+      "message": "Même quand le froid s'installe dehors, tu es mon plus beau refuge.",
+      "media": []
+    },
+    {
+      "day": 7,
+      "title": "Première semaine",
+      "message": "Déjà sept jours d'Avent ensemble… et tellement d'autres merveilles à venir.",
+      "media": []
+    },
+    {
+      "day": 8,
+      "title": "Éclat de fête",
+      "message": "Prends un instant aujourd'hui juste pour savourer ce petit moment.",
+      "media": []
+    },
+    {
+      "day": 9,
+      "title": "Parenthèse enchantée",
+      "message": "Une surprise pour te rappeler combien tu comptes pour moi.",
+      "media": []
+    },
+    {
+      "day": 10,
+      "title": "Dixième étoile",
+      "message": "Chaque jour qui nous rapproche de Noël est une raison de plus de célébrer.",
+      "media": []
+    },
+    {
+      "day": 11,
+      "title": "Soirée au coin du feu",
+      "message": "J'ai hâte de partager encore mille soirées d'hiver à tes côtés.",
+      "media": []
+    },
+    {
+      "day": 12,
+      "title": "Mi-parcours",
+      "message": "La moitié du chemin est déjà parcourue jusqu'au grand soir.",
+      "media": []
+    },
+    {
+      "day": 13,
+      "title": "Promesse d'hiver",
+      "message": "Un souvenir, une image, un sourire pour bien commencer la journée.",
+      "media": []
+    },
+    {
+      "day": 14,
+      "title": "Écho d'un rire",
+      "message": "Rien n'est plus précieux que nos éclats de rire partagés.",
+      "media": []
+    },
+    {
+      "day": 15,
+      "title": "Sous les guirlandes",
+      "message": "La magie de Noël prend tout son sens quand je la regarde dans tes yeux.",
+      "media": []
+    },
+    {
+      "day": 16,
+      "title": "Douce attention",
+      "message": "Encore une petite étincelle pour accompagner ton café du matin.",
+      "media": []
+    },
+    {
+      "day": 17,
+      "title": "À une semaine de Noël",
+      "message": "Plus que sept petits jours avant le réveillon…",
+      "media": []
+    },
+    {
+      "day": 18,
+      "title": "Harmonie",
+      "message": "Merci d'être toi, tout simplement.",
+      "media": []
+    },
+    {
+      "day": 19,
+      "title": "Magie silencieuse",
+      "message": "Les plus belles choses se vivent à deux, loin du bruit du monde.",
+      "media": []
+    },
+    {
+      "day": 20,
+      "title": "Compte à rebours",
+      "message": "Le sapin brille un peu plus fort chaque soir.",
+      "media": []
+    },
+    {
+      "day": 21,
+      "title": "Solstice d'hiver",
+      "message": "La nuit la plus longue de l'année, éclairée par ta présence.",
+      "media": []
+    },
+    {
+      "day": 22,
+      "title": "Avant-veille",
+      "message": "L'impatience monte doucement à l'approche des fêtes.",
+      "media": []
+    },
+    {
+      "day": 23,
+      "title": "Dernier préparatif",
+      "message": "Demain soir, la magie sera à son apogée.",
+      "media": []
+    },
+    {
+      "day": 24,
+      "title": "Joyeux Noël, Emeline",
+      "message": "Le plus beau des cadeaux reste chaque journée passée avec toi. Joyeux Noël 2026 !",
+      "media": []
+    }
+  ]
+}
