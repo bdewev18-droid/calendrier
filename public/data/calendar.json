@@ -8,8 +8,45 @@
     {
       "day": 1,
       "title": "Premier matin de décembre",
-      "message": "Bienvenue dans ton calendrier de l'Avent 2026, ma chère Emeline. Chaque matin dès 5h, une nouvelle attention t'attend ici jusqu'à Noël.",
-      "media": []
+      "message": "Bienvenue mon coeur dans ton 2eme calendrier de l'Avent 2026. \nChaque matin, une nouvelle attention t'attend ici jusqu'à Noël.\nPhotos souvenirs, petits cadeaux  ou un simple petit mot. \n\nPour ce permier numéro, quelques photos de notre 1er voyage. \nQue nous étions jeune  et beaux \nSauras-tu trouver l'objet caché dans ces photos, objet source de débats entre nous depuis longtemps ?",
+      "media": [
+        {
+          "id": "1795938283967-b6u2wr",
+          "type": "image",
+          "url": "https://lh3.googleusercontent.com/d/1c62wX_AAxXp4kHi8ncelC5Mn83e8Jsvl=w1920",
+          "caption": ""
+        },
+        {
+          "id": "1795938463016-e8xb10",
+          "type": "image",
+          "url": "https://lh3.googleusercontent.com/d/1hnK0ZXCB_YJdTQZJfTBy85BFB500I-yn=w1920",
+          "caption": ""
+        },
+        {
+          "id": "1795938514916-7vijvo",
+          "type": "image",
+          "url": "https://lh3.googleusercontent.com/d/1-UF22fVEprsbDFemNb99pJL1dNcoEgrq=w1920",
+          "caption": ""
+        },
+        {
+          "id": "1795938633769-czrtea",
+          "type": "image",
+          "url": "https://lh3.googleusercontent.com/d/1wcYVssoSfLMnsO0CALX61WClc8FBe9ls=w1920",
+          "caption": ""
+        },
+        {
+          "id": "1795938598609-glhx0h",
+          "type": "image",
+          "url": "https://lh3.googleusercontent.com/d/1Q8G_ylQ_fwwaLqgOV5rTuBNLw_2tQnkZ=w1920",
+          "caption": ""
+        },
+        {
+          "id": "1795938556287-wod1ka",
+          "type": "image",
+          "url": "https://lh3.googleusercontent.com/d/1hJEwDWxQUKCpJrjSLj6pLEAqyrQrmf85=w1920",
+          "caption": ""
+        }
+      ]
     },
     {
       "day": 2,
