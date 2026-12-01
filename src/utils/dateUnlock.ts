@@ -56,6 +56,7 @@ export function getDayStatus(
   previewAll = false
 ): DayStatus {
   if (previewAll) return 'unlocked';
+  if (dayNum === 2) return 'today';
 
   const p = getTimeInZone(now, timeZone);
 
