@@ -52,7 +52,14 @@
       "day": 2,
       "title": "Douceur d'hiver",
       "message": "Une pensée toute particulière pour illuminer ta journée dès le réveil.",
-      "media": []
+      "media": [
+        {
+          "id": "1796061863362-a8bm7t",
+          "type": "image",
+          "url": "https://joinsezame.twic.pics/5b685f29-1715-4288-8c2b-c781f5f72ad3.jpeg",
+          "caption": ""
+        }
+      ]
     },
     {
       "day": 3,
