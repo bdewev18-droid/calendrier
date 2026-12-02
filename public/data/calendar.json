@@ -63,20 +63,39 @@
     },
     {
       "day": 3,
-      "title": "Souvenir précieux",
-      "message": "Certains moments méritent d'être chéris toute une vie.",
+      "title": "Egnime",
+      "message": "Je partage mon nom avec ce qui réveille les chevaux sous le capot.\nDans le salon, je suis immobile, mais mon sommet danse au rythme du moindre mouvement d'air.\nMa vie est une lente descente vers ma base, et ma mort laisse souvent une trace figée sur la table.\nQui suis-je ?",
       "media": []
     },
     {
       "day": 4,
-      "title": "Lumières d'or",
-      "message": "Que cette journée soit aussi douce et lumineuse que ton sourire.",
-      "media": []
+      "title": "Souvenir souvenir",
+      "message": "Quelques images du présent souvenir du passé...",
+      "media": [
+        {
+          "id": "1796241873766-5lvdex",
+          "type": "image",
+          "url": "media/day-04/1796241873757-FireShot_Capture_024_-_Lyc_e_public_Beau.png",
+          "caption": ""
+        },
+        {
+          "id": "1796241858003-z29pc3",
+          "type": "image",
+          "url": "media/day-04/1796241857991-FireShot_Capture_025_-_Lyc_e_public_Beau.png",
+          "caption": ""
+        },
+        {
+          "id": "1796242170663-9b3wix",
+          "type": "image",
+          "url": "media/day-04/1796242170655-FireShot_Capture_028_-_2_Av__de_Beaupr__.png",
+          "caption": ""
+        }
+      ]
     },
     {
       "day": 5,
-      "title": "Instant complice",
-      "message": "Un petit mot rien que pour toi en ce cinquième jour de décembre.",
+      "title": "Egnime",
+      "message": "Je meurs à mesure que l'on me fait parler.\nEnfermée dans l'obscurité d'un boîtier, je fais des allers-retours incessants pour transformer des signaux électriques en traces indélébiles.\nMon existence se mesure en pages, et ma fin déclenche toujours une alerte.\nQui suis-je ?",
       "media": []
     },
     {
