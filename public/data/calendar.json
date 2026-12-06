@@ -156,8 +156,15 @@
     {
       "day": 7,
       "title": "Première semaine",
-      "message": "Déjà sept jours d'Avent ensemble… et tellement d'autres merveilles à venir.",
-      "media": []
+      "message": "Petit massage (avec l'huile) ce soir pour bien terminer tes 3 jours de folie",
+      "media": [
+        {
+          "id": "1796587263919-evkn2k",
+          "type": "image",
+          "url": "https://res.cloudinary.com/funbooker/image/upload/ar_4:3,c_fill,dpr_auto,f_auto,q_auto,w_900/v1/marketplace-listing/a5m40sfzhvnuo0o6dlbg",
+          "caption": ""
+        }
+      ]
     },
     {
       "day": 8,
