@@ -169,8 +169,15 @@
     {
       "day": 8,
       "title": "Éclat de fête",
-      "message": "Prends un instant aujourd'hui juste pour savourer ce petit moment.",
-      "media": []
+      "message": "Je fais à manger ce soir, dans ce que je sais faire :) ",
+      "media": [
+        {
+          "id": "1796673389737-cvygb5",
+          "type": "image",
+          "url": "https://nouvellesconso.leclerc/wp-content/uploads/2018/03/prendre-temps-manger-femme-cuisinant-e1520606333882.jpg",
+          "caption": ""
+        }
+      ]
     },
     {
       "day": 9,
