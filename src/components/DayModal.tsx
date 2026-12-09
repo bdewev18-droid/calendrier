@@ -22,6 +22,8 @@ export function DayModal({
 }: DayModalProps) {
   const [slideIndex, setSlideIndex] = useState(0);
   const [isZoomed, setIsZoomed] = useState(false);
+  const [usedFallback, setUsedFallback] = useState(false);
+  const [imgLoading, setImgLoading] = useState(false);
 
   const swipeStart = useRef<{ x: number; y: number } | null>(null);
   const didSwipe = useRef(false);
@@ -58,13 +60,39 @@ export function DayModal({
     return () => window.removeEventListener('keydown', onKey);
   }, [entry, isZoomed, onClose]);
 
-  if (!entry) return null;
-
-  const media = entry.media;
+  const media = entry?.media ?? [];
   const current = media[slideIndex];
   const currentInfo = current
     ? getMediaRenderInfo(current.url, current.type)
     : null;
+  const activeImgSrc =
+    usedFallback && currentInfo?.fallbackSrc
+      ? currentInfo.fallbackSrc
+      : currentInfo?.src ?? '';
+
+  useEffect(() => {
+    setUsedFallback(false);
+    setImgLoading(currentInfo?.kind === 'image');
+  }, [slideIndex, entry?.day, currentInfo?.kind]);
+
+  // Preload adjacent images with no-referrer for instant swiping
+  useEffect(() => {
+    if (media.length < 2) return;
+    const neighbors = [
+      media[(slideIndex + 1) % media.length],
+      media[(slideIndex - 1 + media.length) % media.length],
+    ];
+    neighbors.forEach((m) => {
+      const info = getMediaRenderInfo(m.url, m.type);
+      if (info.kind === 'image') {
+        const img = new Image();
+        img.referrerPolicy = 'no-referrer';
+        img.src = info.src;
+      }
+    });
+  }, [slideIndex, media]);
+
+  if (!entry) return null;
 
   const goPrev = () => {
     if (media.length > 1) {
@@ -194,13 +222,29 @@ export function DayModal({
                           className="max-h-full max-w-full rounded-xl object-contain"
                         />
                       ) : (
-                        <img
-                          src={currentInfo?.src ?? ''}
-                          alt={current.caption || entry.title}
-                          onClick={handleMediaClick}
-                          draggable={false}
-                          className="h-full w-full cursor-zoom-in object-contain transition-transform duration-300 group-hover:scale-[1.01]"
-                        />
+                        <>
+                          {imgLoading && (
+                            <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+                              <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#d4af37]/30 border-t-[#d4af37]" />
+                            </div>
+                          )}
+                          <img
+                            src={activeImgSrc}
+                            alt={current.caption || entry.title}
+                            referrerPolicy="no-referrer"
+                            onLoad={() => setImgLoading(false)}
+                            onError={() => {
+                              if (!usedFallback && currentInfo?.fallbackSrc) {
+                                setUsedFallback(true);
+                              } else {
+                                setImgLoading(false);
+                              }
+                            }}
+                            onClick={handleMediaClick}
+                            draggable={false}
+                            className="h-full w-full cursor-zoom-in object-contain transition-transform duration-300 group-hover:scale-[1.01]"
+                          />
+                        </>
                       )}
                     </motion.div>
                   </AnimatePresence>
@@ -360,8 +404,14 @@ export function DayModal({
                   />
                 ) : (
                   <img
-                    src={currentInfo?.src ?? ''}
+                    src={activeImgSrc}
                     alt={current.caption || entry.title}
+                    referrerPolicy="no-referrer"
+                    onError={() => {
+                      if (!usedFallback && currentInfo?.fallbackSrc) {
+                        setUsedFallback(true);
+                      }
+                    }}
                     draggable={false}
                     className="max-h-[82vh] max-w-full rounded-xl object-contain shadow-2xl"
                   />

@@ -513,6 +513,7 @@ export function AdminPage({
                             <img
                               src={info.thumbnailUrl}
                               alt={item.caption || ''}
+                              referrerPolicy="no-referrer"
                               className="h-full w-full object-cover"
                             />
                           ) : info.kind === 'video' ? (
@@ -526,6 +527,7 @@ export function AdminPage({
                             <img
                               src={info.src}
                               alt={item.caption || ''}
+                              referrerPolicy="no-referrer"
                               className="h-full w-full object-cover"
                             />
                           )}
