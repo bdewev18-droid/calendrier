@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import confetti from 'canvas-confetti';
 import { X, ChevronLeft, ChevronRight, Sparkles, Maximize2, Minimize2 } from 'lucide-react';
 import type { DayEntry } from '../types/calendar';
-import { resolveAssetUrl } from '../utils/dateUnlock';
+import { getMediaRenderInfo } from '../utils/mediaUrl';
 
 interface DayModalProps {
   entry: DayEntry | null;
@@ -62,6 +62,9 @@ export function DayModal({
 
   const media = entry.media;
   const current = media[slideIndex];
+  const currentInfo = current
+    ? getMediaRenderInfo(current.url, current.type)
+    : null;
 
   const goPrev = () => {
     if (media.length > 1) {
@@ -175,16 +178,24 @@ export function DayModal({
                       transition={{ duration: 0.25 }}
                       className="flex h-full w-full items-center justify-center"
                     >
-                      {current.type === 'video' ? (
+                      {currentInfo?.kind === 'iframe' ? (
+                        <iframe
+                          src={currentInfo.src}
+                          title={current.caption || entry.title}
+                          allow="autoplay; fullscreen"
+                          allowFullScreen
+                          className="h-full w-full rounded-xl border-0"
+                        />
+                      ) : currentInfo?.kind === 'video' ? (
                         <video
-                          src={resolveAssetUrl(current.url)}
+                          src={currentInfo.src}
                           controls
                           playsInline
                           className="max-h-full max-w-full rounded-xl object-contain"
                         />
                       ) : (
                         <img
-                          src={resolveAssetUrl(current.url)}
+                          src={currentInfo?.src ?? ''}
                           alt={current.caption || entry.title}
                           onClick={handleMediaClick}
                           draggable={false}
@@ -332,16 +343,24 @@ export function DayModal({
                 transition={{ duration: 0.22 }}
                 className="flex max-h-[82vh] w-full items-center justify-center"
               >
-                {current.type === 'video' ? (
+                {currentInfo?.kind === 'iframe' ? (
+                  <iframe
+                    src={currentInfo.src}
+                    title={current.caption || entry.title}
+                    allow="autoplay; fullscreen"
+                    allowFullScreen
+                    className="h-[78vh] w-[92vw] max-w-5xl rounded-2xl border-0 shadow-2xl"
+                  />
+                ) : currentInfo?.kind === 'video' ? (
                   <video
-                    src={resolveAssetUrl(current.url)}
+                    src={currentInfo.src}
                     controls
                     playsInline
                     className="max-h-[82vh] max-w-full rounded-2xl shadow-2xl"
                   />
                 ) : (
                   <img
-                    src={resolveAssetUrl(current.url)}
+                    src={currentInfo?.src ?? ''}
                     alt={current.caption || entry.title}
                     draggable={false}
                     className="max-h-[82vh] max-w-full rounded-xl object-contain shadow-2xl"

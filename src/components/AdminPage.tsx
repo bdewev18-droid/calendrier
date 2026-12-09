@@ -16,7 +16,7 @@ import {
   Settings,
 } from 'lucide-react';
 import type { CalendarConfig, DayEntry, MediaItem } from '../types/calendar';
-import { resolveAssetUrl } from '../utils/dateUnlock';
+import { getMediaRenderInfo } from '../utils/mediaUrl';
 import { DayModal } from './DayModal';
 
 interface AdminPageProps {
@@ -501,20 +501,30 @@ export function AdminPage({
                   </div>
                 ) : (
                   <div className="space-y-3">
-                    {currentDay.media.map((item, idx) => (
+                    {currentDay.media.map((item, idx) => {
+                      const info = getMediaRenderInfo(item.url, item.type);
+                      return (
                       <div
                         key={item.id}
                         className="flex flex-col gap-3 rounded-2xl border border-white/10 bg-black/25 p-3 sm:flex-row sm:items-center"
                       >
                         <div className="relative h-20 w-28 shrink-0 overflow-hidden rounded-xl border border-white/10 bg-black">
-                          {item.type === 'video' ? (
+                          {info.thumbnailUrl ? (
+                            <img
+                              src={info.thumbnailUrl}
+                              alt={item.caption || ''}
+                              className="h-full w-full object-cover"
+                            />
+                          ) : info.kind === 'video' ? (
                             <video
-                              src={resolveAssetUrl(item.url)}
+                              src={info.src}
+                              preload="metadata"
+                              muted
                               className="h-full w-full object-cover"
                             />
                           ) : (
                             <img
-                              src={resolveAssetUrl(item.url)}
+                              src={info.src}
                               alt={item.caption || ''}
                               className="h-full w-full object-cover"
                             />
@@ -572,7 +582,8 @@ export function AdminPage({
                           </button>
                         </div>
                       </div>
-                    ))}
+                      );
+                    })}
                   </div>
                 )}
               </div>

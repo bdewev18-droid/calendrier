@@ -196,7 +196,14 @@
       "day": 10,
       "title": "Dixième étoile",
       "message": "Chaque jour qui nous rapproche de Noël est une raison de plus de célébrer.",
-      "media": []
+      "media": [
+        {
+          "id": "1796849005933-x7jox1",
+          "type": "video",
+          "url": "https://drive.google.com/file/d/1v_F_TuKvRjCEgP8WGp-ojlZeCB6YWg9E/view?usp=sharing&t=318.626",
+          "caption": ""
+        }
+      ]
     },
     {
       "day": 11,
