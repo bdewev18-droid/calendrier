@@ -17,7 +17,7 @@ interface ScreenOrientationWithLock extends ScreenOrientation {
   lock?: (orientation: 'portrait' | 'landscape' | 'any' | 'natural') => Promise<void>;
 }
 
-async function enterVerticalFullscreen(el: HTMLElement | null) {
+async function enterLandscapeFullscreen(el: HTMLElement | null) {
   if (!el) return;
   try {
     const anyEl = el as HTMLElement & {
@@ -37,9 +37,9 @@ async function enterVerticalFullscreen(el: HTMLElement | null) {
 
   try {
     const orientation = window.screen?.orientation as ScreenOrientationWithLock | undefined;
-    await orientation?.lock?.('portrait');
+    await orientation?.lock?.('landscape');
   } catch {
-    // Portrait lock is only supported on some mobile browsers (e.g. Android Chrome) in fullscreen
+    // Landscape lock is only supported on some mobile browsers (e.g. Android Chrome) in fullscreen
   }
 }
 
@@ -275,7 +275,7 @@ export function DayModal({
                         <video
                           src={currentInfo.src}
                           controls
-                          onPlay={(e) => void enterVerticalFullscreen(e.currentTarget)}
+                          onPlay={(e) => void enterLandscapeFullscreen(e.currentTarget)}
                           className="max-h-full max-w-full rounded-xl object-contain"
                         />
                       ) : (
@@ -314,7 +314,7 @@ export function DayModal({
                     setIsZoomed(true);
                     if (current.type === 'video') {
                       requestAnimationFrame(() => {
-                        void enterVerticalFullscreen(lightboxRef.current);
+                        void enterLandscapeFullscreen(lightboxRef.current);
                       });
                     }
                   }}
@@ -470,7 +470,7 @@ export function DayModal({
                   <video
                     src={currentInfo.src}
                     controls
-                    onPlay={(e) => void enterVerticalFullscreen(e.currentTarget)}
+                    onPlay={(e) => void enterLandscapeFullscreen(e.currentTarget)}
                     className="max-h-[82vh] max-w-full rounded-2xl shadow-2xl"
                   />
                 ) : (
