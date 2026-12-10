@@ -13,6 +13,48 @@ interface DayModalProps {
   onClose: () => void;
 }
 
+interface ScreenOrientationWithLock extends ScreenOrientation {
+  lock?: (orientation: 'portrait' | 'landscape' | 'any' | 'natural') => Promise<void>;
+}
+
+async function enterVerticalFullscreen(el: HTMLElement | null) {
+  if (!el) return;
+  try {
+    const anyEl = el as HTMLElement & {
+      webkitRequestFullscreen?: () => Promise<void> | void;
+      webkitEnterFullscreen?: () => void;
+    };
+    if (el.requestFullscreen) {
+      await el.requestFullscreen();
+    } else if (anyEl.webkitRequestFullscreen) {
+      await anyEl.webkitRequestFullscreen();
+    } else if (anyEl.webkitEnterFullscreen) {
+      anyEl.webkitEnterFullscreen();
+    }
+  } catch {
+    // Fullscreen may be blocked by browser policy
+  }
+
+  try {
+    const orientation = window.screen?.orientation as ScreenOrientationWithLock | undefined;
+    await orientation?.lock?.('portrait');
+  } catch {
+    // Portrait lock is only supported on some mobile browsers (e.g. Android Chrome) in fullscreen
+  }
+}
+
+function exitFullscreenIfActive() {
+  try {
+    if (document.fullscreenElement) {
+      void document.exitFullscreen();
+    }
+    const orientation = window.screen?.orientation as ScreenOrientationWithLock | undefined;
+    orientation?.unlock?.();
+  } catch {
+    // ignore
+  }
+}
+
 export function DayModal({
   entry,
   recipientName,
@@ -27,6 +69,7 @@ export function DayModal({
 
   const swipeStart = useRef<{ x: number; y: number } | null>(null);
   const didSwipe = useRef(false);
+  const lightboxRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     setSlideIndex(0);
@@ -91,6 +134,20 @@ export function DayModal({
       }
     });
   }, [slideIndex, media]);
+
+  useEffect(() => {
+    const onFsChange = () => {
+      if (!document.fullscreenElement) {
+        try {
+          (window.screen?.orientation as ScreenOrientationWithLock | undefined)?.unlock?.();
+        } catch {
+          // ignore
+        }
+      }
+    };
+    document.addEventListener('fullscreenchange', onFsChange);
+    return () => document.removeEventListener('fullscreenchange', onFsChange);
+  }, []);
 
   if (!entry) return null;
 
@@ -218,7 +275,7 @@ export function DayModal({
                         <video
                           src={currentInfo.src}
                           controls
-                          playsInline
+                          onPlay={(e) => void enterVerticalFullscreen(e.currentTarget)}
                           className="max-h-full max-w-full rounded-xl object-contain"
                         />
                       ) : (
@@ -253,7 +310,14 @@ export function DayModal({
                 {/* Zoom button */}
                 <button
                   type="button"
-                  onClick={() => setIsZoomed(true)}
+                  onClick={() => {
+                    setIsZoomed(true);
+                    if (current.type === 'video') {
+                      requestAnimationFrame(() => {
+                        void enterVerticalFullscreen(lightboxRef.current);
+                      });
+                    }
+                  }}
                   aria-label="Agrandir en plein écran"
                   title="Afficher en grand"
                   className="absolute top-3 right-3 z-10 flex items-center gap-1.5 rounded-full border border-white/20 bg-black/60 px-3 py-1.5 text-xs text-[#f6f1e7]/90 backdrop-blur-sm transition hover:border-[#d4af37] hover:text-[#f7e7b4]"
@@ -329,11 +393,15 @@ export function DayModal({
       {/* Fullscreen Zoom Lightbox with Swipe & Carousel */}
       {isZoomed && current && (
         <motion.div
+          ref={lightboxRef}
           key="zoom-lightbox"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          onClick={() => setIsZoomed(false)}
+          onClick={() => {
+            exitFullscreenIfActive();
+            setIsZoomed(false);
+          }}
           onTouchStart={(e) =>
             onSwipeStart(e.touches[0].clientX, e.touches[0].clientY)
           }
@@ -364,7 +432,10 @@ export function DayModal({
 
             <button
               type="button"
-              onClick={() => setIsZoomed(false)}
+              onClick={() => {
+                exitFullscreenIfActive();
+                setIsZoomed(false);
+              }}
               aria-label="Réduire"
               className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs text-white transition hover:border-[#d4af37] hover:text-[#f7e7b4]"
             >
@@ -399,7 +470,7 @@ export function DayModal({
                   <video
                     src={currentInfo.src}
                     controls
-                    playsInline
+                    onPlay={(e) => void enterVerticalFullscreen(e.currentTarget)}
                     className="max-h-[82vh] max-w-full rounded-2xl shadow-2xl"
                   />
                 ) : (
