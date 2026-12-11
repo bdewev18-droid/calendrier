@@ -239,8 +239,15 @@
     {
       "day": 12,
       "title": "Mi-parcours",
-      "message": "La moitié du chemin est déjà parcourue jusqu'au grand soir.",
-      "media": []
+      "message": "Ton cadeau t'attend sur ma chaise de bureau, \nUtile pour Matinée sportive.",
+      "media": [
+        {
+          "id": "1797018825663-39p34g",
+          "type": "image",
+          "url": "https://contents.mediadecathlon.com/s1121022/1920x0/2720pt1927/5439xcr1815/pilates_en_couple_%25C3%25A0_la_maison.jpeg?format=auto",
+          "caption": ""
+        }
+      ]
     },
     {
       "day": 13,
