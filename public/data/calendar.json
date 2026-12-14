@@ -420,15 +420,29 @@
     },
     {
       "day": 14,
-      "title": "Écho d'un rire",
-      "message": "Rien n'est plus précieux que nos éclats de rire partagés.",
-      "media": []
+      "title": "Je rejoue les numéros qui fonctionnent",
+      "message": "Petit massage (avec l'huile) ce soir ",
+      "media": [
+        {
+          "id": "1797170358853-bdff3e",
+          "type": "image",
+          "url": "https://res.cloudinary.com/funbooker/image/upload/ar_4:3,c_fill,dpr_auto,f_auto,q_auto,w_900/v1/marketplace-listing/a5m40sfzhvnuo0o6dlbg",
+          "caption": ""
+        }
+      ]
     },
     {
       "day": 15,
-      "title": "Sous les guirlandes",
-      "message": "La magie de Noël prend tout son sens quand je la regarde dans tes yeux.",
-      "media": []
+      "title": "Petite devinette",
+      "message": "Petite devinette pour les filles :\nMon premier est la 16ème lettre de l'alphabet.\nMon second est le contraire de beau.\nMon tout est un sujet de taquinerie entre Manon et moi.\nQui suis-je ?",
+      "media": [
+        {
+          "id": "day-15-devinette",
+          "type": "image",
+          "url": "media/day-15/devinette.jpg",
+          "caption": ""
+        }
+      ]
     },
     {
       "day": 16,
