@@ -580,8 +580,15 @@
     {
       "day": 17,
       "title": "À une semaine de Noël",
-      "message": "Plus que sept petits jours avant le réveillon…",
-      "media": []
+      "message": "Je fais à manger ce soir, dans ce que je sais faire :) ",
+      "media": [
+        {
+          "id": "1797442598616-tbnt4c",
+          "type": "image",
+          "url": "https://nouvellesconso.leclerc/wp-content/uploads/2018/03/prendre-temps-manger-femme-cuisinant-e1520606333882.jpg",
+          "caption": ""
+        }
+      ]
     },
     {
       "day": 18,
