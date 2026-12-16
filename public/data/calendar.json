@@ -780,15 +780,29 @@
     },
     {
       "day": 20,
-      "title": "Compte à rebours",
-      "message": "Le sapin brille un peu plus fort chaque soir.",
-      "media": []
+      "title": "rébus du jour",
+      "message": "on recherche une personne en rapport avec la journée",
+      "media": [
+        {
+          "id": "1797450019917-t7ig76",
+          "type": "image",
+          "url": "media/day-20/1797450019903-Gemini_Generated_Image.jpeg",
+          "caption": ""
+        }
+      ]
     },
     {
       "day": 21,
       "title": "Solstice d'hiver",
-      "message": "La nuit la plus longue de l'année, éclairée par ta présence.",
-      "media": []
+      "message": "Roi antique sur le papier, maître du cacao en réalité.\nPraliné, ganache ou gianduja, je voyage en ballotin pour faire fondre les cœurs.\nQui suis-je ?",
+      "media": [
+        {
+          "id": "1797450290676-1ua13u",
+          "type": "image",
+          "url": "http://localhost:5173/calendrier/media/day-15/devinette.jpg",
+          "caption": ""
+        }
+      ]
     },
     {
       "day": 22,
