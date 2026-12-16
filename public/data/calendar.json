@@ -767,9 +767,16 @@
     },
     {
       "day": 19,
-      "title": "Magie silencieuse",
-      "message": "Les plus belles choses se vivent à deux, loin du bruit du monde.",
-      "media": []
+      "title": "musique du jour",
+      "message": "Souvenir à notre dame",
+      "media": [
+        {
+          "id": "1797445236143-eaa3ad",
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=jrGGfP-W-io",
+          "caption": ""
+        }
+      ]
     },
     {
       "day": 20,

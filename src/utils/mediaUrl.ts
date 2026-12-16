@@ -26,6 +26,26 @@ export function extractGoogleDriveId(url: string): string | null {
   return null;
 }
 
+export function extractYouTubeId(url: string): string | null {
+  if (!url) return null;
+  if (!/youtube\.com|youtu\.be/i.test(url)) return null;
+
+  try {
+    const parsed = new URL(url);
+    if (/youtu\.be/i.test(parsed.hostname)) {
+      const id = parsed.pathname.replace(/^\/+/, '').split('/')[0];
+      return id || null;
+    }
+    const v = parsed.searchParams.get('v');
+    if (v) return v;
+    const match = parsed.pathname.match(/\/(?:embed|shorts|live)\/([a-zA-Z0-9_-]+)/);
+    if (match) return match[1];
+  } catch {
+    // ignore malformed URL
+  }
+  return null;
+}
+
 export function extractStartSeconds(url: string): number | null {
   try {
     const parsed = new URL(url, 'https://example.com');
@@ -43,6 +63,19 @@ export function getMediaRenderInfo(
   url: string,
   type: 'image' | 'video'
 ): MediaRenderInfo {
+  const youtubeId = extractYouTubeId(url);
+  if (youtubeId) {
+    const startSec = extractStartSeconds(url);
+    const embedUrl = startSec
+      ? `https://www.youtube.com/embed/${youtubeId}?rel=0&start=${startSec}`
+      : `https://www.youtube.com/embed/${youtubeId}?rel=0`;
+    return {
+      kind: 'iframe',
+      src: embedUrl,
+      thumbnailUrl: `https://img.youtube.com/vi/${youtubeId}/hqdefault.jpg`,
+    };
+  }
+
   const driveId = extractGoogleDriveId(url);
   if (driveId) {
     const driveThumbLarge = `https://drive.google.com/thumbnail?id=${driveId}&sz=w1600`;
