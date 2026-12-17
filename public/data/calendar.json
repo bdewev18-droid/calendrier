@@ -592,9 +592,16 @@
     },
     {
       "day": 18,
-      "title": "Harmonie",
-      "message": "Merci d'être toi, tout simplement.",
-      "media": []
+      "title": "Miam",
+      "message": "Ce matin, je ramène le petit dej de la boulangerie !",
+      "media": [
+        {
+          "id": "1797538427145-tpjb5x",
+          "type": "image",
+          "url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSxziCmqJ9VA8O7ExcEUfUQm9H2_pxPjqggSEqiYigw8lj5htc161eTmtc&s=10",
+          "caption": ""
+        }
+      ]
     },
     {
       "day": 19,
@@ -820,7 +827,14 @@
       "day": 24,
       "title": "Joyeux Noël, Emeline",
       "message": "Le plus beau des cadeaux reste chaque journée passée avec toi. Joyeux Noël 2026 !",
-      "media": []
+      "media": [
+        {
+          "id": "1797538589698-6iy1r0",
+          "type": "image",
+          "url": "https://lh3.googleusercontent.com/d/1HMVnK5B50ogwk1irs_wEPryCoZaS3mtG=w1920",
+          "caption": ""
+        }
+      ]
     }
   ]
 }
